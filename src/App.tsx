@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Eye, EyeOff, LockKeyhole, Mail, Play, Shield, UserRound } from "lucide-react";
+import { ArrowUpRight, Bell, Compass, Eye, EyeOff, Flame, Film, History, LockKeyhole, LogOut, Mail, Menu, MoreHorizontal, Play, Search, Shield, ThumbsUp, UserRound } from "lucide-react";
 
 type Mode = "signin" | "signup";
 
@@ -11,14 +11,59 @@ export default function App() {
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
   const [notice, setNotice] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
+  const [activeNav, setActiveNav] = useState("Home");
   const isSignup = mode === "signup";
 
   function changeMode(next: Mode) { setMode(next); setNotice(""); }
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(isSignup
-      ? "Your demo account is ready to preview. Account services will be connected later."
-      : "Demo sign-in complete. Authentication will be connected when the backend is ready.");
+    setAuthenticated(true);
+  }
+
+  if (authenticated) {
+    const navItems = [{ label: "Home", icon: Compass }, { label: "Discover", icon: Flame }, { label: "Subscriptions", icon: ThumbsUp }, { label: "History", icon: History }];
+    const videos = [
+      { title: "The case for independent media", creator: "Open Signal", views: "128K views", age: "2 days ago", duration: "18:42", tag: "COMMENTARY", art: "art-one" },
+      { title: "Inside the world of open source", creator: "Field Notes", views: "84K views", age: "5 hours ago", duration: "24:16", tag: "TECHNOLOGY", art: "art-two" },
+      { title: "What happens when creators own the platform?", creator: "The Long View", views: "52K views", age: "1 day ago", duration: "31:08", tag: "CULTURE", art: "art-three" },
+      { title: "A different perspective on the news", creator: "Signal Report", views: "210K views", age: "3 days ago", duration: "12:54", tag: "NEWS", art: "art-four" }
+    ];
+    return (
+      <main className="platform-shell">
+        <aside className="platform-sidebar">
+          <button className="platform-brand" onClick={() => setActiveNav("Home")}><span className="platform-brand-mark"><Play size={14} fill="currentColor" /></span><span>CFS<span className="brand-dot">.</span></span></button>
+          <div className="sidebar-label">MENU</div>
+          <nav className="side-nav">{navItems.map(({label,icon:Icon}) => <button key={label} className={activeNav===label ? "selected" : ""} onClick={() => setActiveNav(label)}><Icon size={17}/>{label}</button>)}</nav>
+          <div className="sidebar-divider"/>
+          <div className="sidebar-label">YOUR SPACE</div>
+          <button className="side-link" onClick={() => setActiveNav("Your videos")}><Film size={17}/> Your videos</button>
+          <button className="side-link" onClick={() => setActiveNav("Watch later")}><History size={17}/> Watch later</button>
+          <div className="sidebar-bottom"><div className="sidebar-status"><span/> DEMO ENVIRONMENT</div><button className="logout-button" onClick={() => {setAuthenticated(false);setNotice("");}}><LogOut size={16}/> Sign out</button></div>
+        </aside>
+        <section className="platform-main">
+          <header className="platform-header">
+            <button className="mobile-menu" aria-label="Open menu"><Menu size={20}/></button>
+            <div className="platform-search"><Search size={17}/><input placeholder="Search videos, creators, topics..." /></div>
+            <div className="header-actions"><button className="icon-action" aria-label="Notifications"><Bell size={18}/><i/></button><button className="upload-button" onClick={() => setNotice("Video uploads will be enabled when creator tools are connected.")}><span>+</span> Upload</button><button className="avatar-button" aria-label="Account">G</button></div>
+          </header>
+          <div className="platform-content">
+            <div className="welcome-row"><div><div className="section-eyebrow">THE OPEN PLATFORM</div><h1>{activeNav === "Home" ? "Your front row seat." : activeNav + "."}</h1><p>Discover independent voices, new perspectives, and ideas worth your time.</p></div><div className="date-stamp">CFS / 001</div></div>
+            <section className="featured-banner">
+              <div className="featured-copy"><span className="featured-kicker"><i/> FEATURED THIS WEEK</span><h2>THE SIGNAL<br/><em>THROUGH THE NOISE.</em></h2><p>Conversations and perspectives from creators who aren't afraid to think independently.</p><button className="featured-play" onClick={() => setNotice("This is a preview. Video playback will be connected in a later build.")}><Play size={15} fill="currentColor"/> Explore featured videos</button></div>
+              <div className="featured-visual"><div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/><div className="visual-core">CFS<span>.</span></div><div className="visual-caption">INDEPENDENT<br/>BY PRINCIPLE</div></div>
+              <div className="featured-index">01 <span>/ 04</span></div>
+            </section>
+            {notice && <div className="platform-notice" role="status">{notice}<button onClick={() => setNotice("")}>Dismiss</button></div>}
+            <div className="section-heading"><div><div className="section-eyebrow">HANDPICKED FOR YOU</div><h2>Trending now</h2></div><button className="view-all" onClick={() => setActiveNav("Discover")}>Explore all <ArrowUpRight size={15}/></button></div>
+            <div className="video-grid">{videos.map((video,i) => <article className="video-card" key={video.title}><button className={"video-art "+video.art} onClick={() => setNotice("Video preview selected. Playback will be added later.")} aria-label={"Play "+video.title}><span className="art-tag">{video.tag}</span><span className="art-play"><Play size={19} fill="currentColor"/></span><span className="video-duration">{video.duration}</span></button><div className="video-details"><div className="creator-avatar">{["O","F","L","S"][i]}</div><div className="video-meta"><h3>{video.title}</h3><p>{video.creator}</p><span>{video.views} · {video.age}</span></div><button className="more-button" aria-label="More options"><MoreHorizontal size={18}/></button></div></article>)}</div>
+            <div className="section-heading lower-heading"><div><div className="section-eyebrow">FIND YOUR NEXT WATCH</div><h2>Explore categories</h2></div></div>
+            <div className="category-grid">{[{name:"News & Current Events",code:"01"},{name:"Documentary",code:"02"},{name:"Technology",code:"03"},{name:"Culture & Ideas",code:"04"}].map(item=><button className="category-tile" key={item.code} onClick={() => setActiveNav(item.name)}><span>{item.code}</span><strong>{item.name}</strong><ArrowUpRight size={16}/></button>)}</div>
+            <footer className="platform-footer"><span>CFS · CENSORSHIP FREE STREAMING</span><span>INDEPENDENT BY PRINCIPLE.</span></footer>
+          </div>
+        </section>
+      </main>
+    );
   }
 
   return (
