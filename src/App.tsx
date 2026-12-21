@@ -23,7 +23,7 @@ export default function App() {
   }
 
   if (authenticated) {
-    const navItems = [{ label: "Home", icon: Compass }, { label: "Discover", icon: Flame }, { label: "Subscriptions", icon: ThumbsUp }, { label: "History", icon: History }];
+    const navItems = [{ label: "Home", icon: Compass }, { label: "Categories", icon: Flame }, { label: "Library", icon: Film }];
     const videos = [
       { title: "The case for independent media", creator: "Open Signal", views: "128K views", age: "2 days ago", duration: "18:42", tag: "COMMENTARY", art: "art-one" },
       { title: "Inside the world of open source", creator: "Field Notes", views: "84K views", age: "5 hours ago", duration: "24:16", tag: "TECHNOLOGY", art: "art-two" },
@@ -39,7 +39,7 @@ export default function App() {
           <div className="sidebar-divider"/>
           <div className="sidebar-label">YOUR SPACE</div>
           <button className="side-link" onClick={() => setActiveNav("Your videos")}><Film size={17}/> Your videos</button>
-          <button className="side-link" onClick={() => setActiveNav("Watch later")}><History size={17}/> Watch later</button>
+          <button className="side-link" onClick={() => setActiveNav("Library")}><History size={17}/> History</button><button className="side-link" onClick={() => setActiveNav("Library")}><Film size={17}/> Watch later</button>
           <div className="sidebar-bottom"><div className="sidebar-status"><span/> DEMO ENVIRONMENT</div><button className="logout-button" onClick={() => {setAuthenticated(false);setNotice("");}}><LogOut size={16}/> Sign out</button></div>
         </aside>
         {mobileMenuOpen && <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
@@ -49,7 +49,7 @@ export default function App() {
             {navItems.map(({label,icon:Icon}) => <button key={label} className={activeNav===label ? "selected" : ""} onClick={() => {setActiveNav(label);setMobileMenuOpen(false);}}><Icon size={18}/>{label}</button>)}
             <div className="sidebar-divider"/>
             <div className="sidebar-label">YOUR SPACE</div>
-            {["Your videos","Watch later"].map((label) => <button key={label} onClick={() => {setActiveNav(label);setMobileMenuOpen(false);}}>{label==="Your videos" ? <Film size={18}/> : <History size={18}/>} {label}</button>)}
+            {["Your videos","History","Watch later"].map((label) => <button key={label} onClick={() => {setActiveNav("Library");setMobileMenuOpen(false);}}>{label==="History" ? <History size={18}/> : <Film size={18}/>} {label}</button>)}
             <button className="drawer-signout" onClick={() => {setAuthenticated(false);setMobileMenuOpen(false);setNotice("");}}><LogOut size={17}/> Sign out</button>
           </nav>
         </div>}
@@ -67,7 +67,7 @@ export default function App() {
               <div className="featured-index">01 <span>/ 04</span></div>
             </section>
             {notice && <div className="platform-notice" role="status">{notice}<button onClick={() => setNotice("")}>Dismiss</button></div>}
-            <div className="section-heading"><div><div className="section-eyebrow">HANDPICKED FOR YOU</div><h2>Trending now</h2></div><button className="view-all" onClick={() => setActiveNav("Discover")}>Explore all <ArrowUpRight size={15}/></button></div>
+            <div className="section-heading"><div><div className="section-eyebrow">HANDPICKED FOR YOU</div><h2>Trending now</h2></div><button className="view-all" onClick={() => setActiveNav("Categories")}>Explore all <ArrowUpRight size={15}/></button></div>
             <div className="video-grid">{videos.map((video,i) => <article className="video-card" key={video.title}><button className={"video-art "+video.art} onClick={() => setNotice("Video preview selected. Playback will be added later.")} aria-label={"Play "+video.title}><span className="art-tag">{video.tag}</span><span className="art-play"><Play size={19} fill="currentColor"/></span><span className="video-duration">{video.duration}</span></button><div className="video-details"><div className="creator-avatar">{["O","F","L","S"][i]}</div><div className="video-meta"><h3>{video.title}</h3><p>{video.creator}</p><span>{video.views} · {video.age}</span></div><button className="more-button" aria-label="More options"><MoreHorizontal size={18}/></button></div></article>)}</div>
             <div className="section-heading lower-heading"><div><div className="section-eyebrow">FIND YOUR NEXT WATCH</div><h2>Explore categories</h2></div></div>
             <div className="category-grid">{[{name:"News & Current Events",code:"01"},{name:"Documentary",code:"02"},{name:"Technology",code:"03"},{name:"Culture & Ideas",code:"04"}].map(item=><button className="category-tile" key={item.code} onClick={() => setActiveNav(item.name)}><span>{item.code}</span><strong>{item.name}</strong><ArrowUpRight size={16}/></button>)}</div>
@@ -75,7 +75,7 @@ export default function App() {
           </div>
         </section>
         <nav className="mobile-tabbar" aria-label="Primary navigation">
-          {[{label:"Home",icon:Compass},{label:"Discover",icon:Flame},{label:"Subscriptions",icon:ThumbsUp},{label:"Library",icon:Film}].map(({label,icon:Icon}) => <button key={label} className={activeNav===(label==="Library" ? "History" : label) ? "active" : ""} onClick={() => setActiveNav(label==="Library" ? "History" : label)}><Icon size={19}/><span>{label}</span></button>)}
+          {[{label:"Home",icon:Compass},{label:"Categories",icon:Flame},{label:"Library",icon:Film}].map(({label,icon:Icon}) => <button key={label} className={activeNav===label ? "active" : ""} onClick={() => setActiveNav(label)}><Icon size={19}/><span>{label}</span></button>)}
         </nav>
       </main>
     );
