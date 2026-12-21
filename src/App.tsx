@@ -13,6 +13,7 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isSignup = mode === "signup";
 
   function changeMode(next: Mode) { setMode(next); setNotice(""); }
@@ -41,9 +42,20 @@ export default function App() {
           <button className="side-link" onClick={() => setActiveNav("Watch later")}><History size={17}/> Watch later</button>
           <div className="sidebar-bottom"><div className="sidebar-status"><span/> DEMO ENVIRONMENT</div><button className="logout-button" onClick={() => {setAuthenticated(false);setNotice("");}}><LogOut size={16}/> Sign out</button></div>
         </aside>
+        {mobileMenuOpen && <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
+          <nav className="mobile-drawer" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()}>
+            <div className="drawer-heading"><span>CFS<span className="brand-dot">.</span></span><button aria-label="Close menu" onClick={() => setMobileMenuOpen(false)}>×</button></div>
+            <div className="sidebar-label">MENU</div>
+            {navItems.map(({label,icon:Icon}) => <button key={label} className={activeNav===label ? "selected" : ""} onClick={() => {setActiveNav(label);setMobileMenuOpen(false);}}><Icon size={18}/>{label}</button>)}
+            <div className="sidebar-divider"/>
+            <div className="sidebar-label">YOUR SPACE</div>
+            {["Your videos","Watch later"].map((label) => <button key={label} onClick={() => {setActiveNav(label);setMobileMenuOpen(false);}}>{label==="Your videos" ? <Film size={18}/> : <History size={18}/>} {label}</button>)}
+            <button className="drawer-signout" onClick={() => {setAuthenticated(false);setMobileMenuOpen(false);setNotice("");}}><LogOut size={17}/> Sign out</button>
+          </nav>
+        </div>}
         <section className="platform-main">
           <header className="platform-header">
-            <button className="mobile-menu" aria-label="Open menu"><Menu size={20}/></button>
+            <button className="mobile-menu" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)}><Menu size={20}/></button>
             <div className="platform-search"><Search size={17}/><input placeholder="Search videos, creators, topics..." /></div>
             <div className="header-actions"><button className="icon-action" aria-label="Notifications"><Bell size={18}/><i/></button><button className="upload-button" onClick={() => setNotice("Video uploads will be enabled when creator tools are connected.")}><span>+</span> Upload</button><button className="avatar-button" aria-label="Account">G</button></div>
           </header>
