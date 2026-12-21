@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Bell, Compass, Eye, EyeOff, Flame, Film, History, LockKeyhole, LogOut, Mail, Menu, MoreHorizontal, Play, Search, Shield, ThumbsUp, UserRound } from "lucide-react";
+import { ArrowUpRight, Bell, Compass, Eye, EyeOff, Flame, Film, History, LockKeyhole, LogOut, Mail, Menu, MoreHorizontal, Play, Search, Shield, UserRound } from "lucide-react";
 
 type Mode = "signin" | "signup";
 
