@@ -257,3 +257,97 @@ button:focus-visible, a:focus-visible { outline:2px solid #69aef3; outline-offse
   .featured-banner { min-height:220px; }
   .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Purpose-built phone layouts */
+.mobile-tabbar{display:none}
+.mobile-auth-intro{display:none}
+@media(max-width:720px){
+  .platform-shell{display:block;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .platform-header{height:58px;position:sticky;top:0;padding:0 13px;gap:10px;background:rgba(7,11,17,.97)}
+  .mobile-menu{width:38px;height:38px;flex:0 0 38px;border:1px solid #26384b;border-radius:9px;background:#101a26}
+  .platform-search{height:38px;flex:1;width:auto;min-width:0;border-radius:9px;background:#101721;padding:0 10px}
+  .platform-search input{font-size:12px;min-width:0}
+  .header-actions{gap:7px}
+  .upload-button{width:36px;height:36px;padding:0;justify-content:center;border-radius:9px;font-size:0}
+  .upload-button span{font-size:21px}
+  .avatar-button{width:34px;height:34px;flex:0 0 34px}
+  .platform-content{padding:24px 16px 22px}
+  .welcome-row{display:block;margin:0 0 20px}
+  .welcome-row h1{font-size:39px;line-height:.98;margin:8px 0 8px;letter-spacing:-.01em}
+  .welcome-row p{max-width:310px;font-size:12px;line-height:1.6}
+  .featured-banner{min-height:0;padding:23px 20px 22px;border-radius:10px;align-items:flex-start;background:radial-gradient(ellipse at 100% 0%,rgba(44,116,184,.28),transparent 56%),linear-gradient(145deg,#142438,#0c1520 72%)}
+  .featured-copy{max-width:100%}
+  .featured-kicker{font-size:8px}
+  .featured-copy h2{font-size:clamp(37px,10vw,48px);line-height:.9;margin:16px 0 11px}
+  .featured-copy p{max-width:260px;font-size:11px;line-height:1.65}
+  .featured-play{height:43px;margin-top:18px;border-radius:7px;font-size:9px}
+  .featured-visual{right:-125px;top:50%;opacity:.13}
+  .featured-index{right:14px;bottom:13px;font-size:10px}
+  .section-heading{margin:29px 0 15px;align-items:center}
+  .section-heading h2{font-size:26px}
+  .view-all{min-height:38px;padding:0 2px}
+  .video-grid{grid-template-columns:1fr;gap:17px}
+  .video-card{display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);align-items:center;gap:12px;padding:0 0 15px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .video-art{aspect-ratio:1.28/1;border-radius:8px;min-height:94px}
+  .art-tag{top:7px;left:7px;padding:4px 5px;font-size:6px}
+  .art-play{width:34px;height:34px}
+  .video-duration{right:6px;bottom:6px;font-size:7px}
+  .video-details{min-width:0;gap:8px;padding:0;align-items:flex-start}
+  .creator-avatar{width:29px;height:29px;flex-basis:29px}
+  .video-meta h3{font-size:12px;line-height:1.35;margin:1px 0 7px}
+  .video-meta p{font-size:10px;margin-bottom:5px}
+  .video-meta span{font-size:9px;line-height:1.4}
+  .more-button{display:none}
+  .lower-heading{margin-top:30px}
+  .category-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .category-tile{min-height:76px;grid-template-columns:20px 1fr 14px;gap:7px;padding:0 10px;border-radius:8px}
+  .category-tile strong{font-size:10px;line-height:1.35}
+  .platform-footer{margin-top:28px;padding-top:18px;flex-direction:column;gap:8px;font-size:8px}
+  .mobile-tabbar{position:fixed;z-index:15;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #26313d;background:rgba(8,12,18,.97);backdrop-filter:blur(18px)}
+  .mobile-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;border:0;border-radius:8px;color:#738293;background:transparent;font-size:9px;font-weight:600}
+  .mobile-tabbar button.active{color:#83bdf3;background:rgba(53,116,177,.13)}
+  .mobile-drawer-backdrop{z-index:30}
+  .mobile-drawer{width:min(84vw,330px);padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+  .mobile-drawer>button:not(.drawer-signout){min-height:50px;border-radius:8px;font-size:13px}
+  .drawer-signout{min-height:48px;border-radius:8px}
+  .auth-shell{min-height:100svh;background:radial-gradient(ellipse at 80% 0%,rgba(26,74,119,.22),transparent 38%),#070b11}
+  .form-panel{min-height:100svh;display:block;padding:calc(22px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));background:transparent}
+  .form-wrap{max-width:460px;margin:0 auto}
+  .mobile-brand{display:flex;align-items:center;gap:10px;margin:0 0 27px}
+  .mobile-brand-caption{margin-left:auto;color:#627386;font-size:8px;font-weight:700;letter-spacing:.13em}
+  .mobile-auth-intro{display:block;padding:20px 0 21px;margin-bottom:22px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+  .mobile-auth-intro .overline{font-size:8px}
+  .mobile-auth-intro h1{margin:13px 0 9px;color:#f2f5f8;font:800 clamp(49px,13vw,66px)/.83 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+  .mobile-auth-intro h1 em{color:var(--blue-bright);font-style:normal}
+  .mobile-auth-intro p{max-width:340px;margin:0;color:#929eab;font-size:11px;line-height:1.6}
+  .form-topline{font-size:8px}
+  .form-heading{margin:20px 0 22px}
+  .form-heading h2{font-size:36px}
+  .mode-switch{margin-bottom:22px}
+  .mode-switch button{height:46px;font-size:9px}
+  .auth-form{gap:16px}
+  .field{gap:8px}
+  .field-label{font-size:9px}
+  .input-wrap{height:52px;min-height:52px;border-radius:7px;padding:0 13px}
+  .input-wrap input{font-size:16px}
+  .visibility-button{width:34px;height:34px}
+  .form-options{min-height:35px}
+  .remember-option,.text-button{font-size:10px}
+  .submit-button{height:52px;border-radius:7px;margin-top:5px}
+  .form-separator{margin:25px 0 14px}
+  .terms-copy{font-size:10px;line-height:1.7}
+  .form-bottom{margin-top:28px}
+}
+@media(max-width:390px){
+  .platform-content{padding-left:13px;padding-right:13px}
+  .platform-search input{font-size:11px}
+  .welcome-row h1{font-size:36px}
+  .video-card{grid-template-columns:minmax(104px,36%) minmax(0,1fr);gap:10px}
+  .video-meta h3{font-size:11px}
+  .category-tile{padding:0 8px;grid-template-columns:17px 1fr 12px}
+  .category-tile strong{font-size:9px}
+  .form-panel{padding-left:17px;padding-right:17px}
+  .mobile-brand-caption{font-size:7px}
+  .mobile-auth-intro h1{font-size:52px}
+}
+@media(min-width:721px){.mobile-tabbar{display:none}}
