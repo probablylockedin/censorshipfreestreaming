@@ -74,6 +74,9 @@ export default function App() {
             <footer className="platform-footer"><span>CFS · CENSORSHIP FREE STREAMING</span><span>INDEPENDENT BY PRINCIPLE.</span></footer>
           </div>
         </section>
+        <nav className="mobile-tabbar" aria-label="Primary navigation">
+          {[{label:"Home",icon:Compass},{label:"Discover",icon:Flame},{label:"Subscriptions",icon:ThumbsUp},{label:"Library",icon:Film}].map(({label,icon:Icon}) => <button key={label} className={activeNav===(label==="Library" ? "History" : label) ? "active" : ""} onClick={() => setActiveNav(label==="Library" ? "History" : label)}><Icon size={19}/><span>{label}</span></button>)}
+        </nav>
       </main>
     );
   }
@@ -102,7 +105,8 @@ export default function App() {
       </section>
 
       <section className="form-panel">
-        <div className="mobile-brand"><div className="brand-mark"><Play size={14} fill="currentColor" strokeWidth={1.5} /></div><span className="brand-name">CFS<span>.</span></span></div>
+        <div className="mobile-brand"><div className="brand-mark"><Play size={14} fill="currentColor" strokeWidth={1.5} /></div><span className="brand-name">CFS<span>.</span></span><span className="mobile-brand-caption">INDEPENDENT BY PRINCIPLE</span></div>
+        <div className="mobile-auth-intro"><div className="overline"><span/> THE OPEN PLATFORM</div><h1>NO PERMISSION<br/>TO <em>THINK.</em></h1><p>Ideas should be heard, challenged, and judged on their merits.</p></div>
         <div className="form-wrap">
           <div className="form-topline"><span>ACCOUNT ACCESS</span><span className="secure-label"><LockKeyhole size={12} /> SECURE AREA</span></div>
           <div className="form-heading"><div className="heading-rule" /><h2>{isSignup ? "Create your account." : "Sign in."}</h2><p>{isSignup ? "Get access. Add your voice." : "Enter your credentials to continue."}</p></div>
