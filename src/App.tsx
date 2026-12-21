@@ -39,7 +39,7 @@ export default function App() {
           <div className="sidebar-divider"/>
           <div className="sidebar-label">YOUR SPACE</div>
           <button className="side-link" onClick={() => setActiveNav("Your videos")}><Film size={17}/> Your videos</button>
-          <button className="side-link" onClick={() => setActiveNav("Library")}><History size={17}/> History</button><button className="side-link" onClick={() => setActiveNav("Library")}><Film size={17}/> Watch later</button>
+          <button className="side-link" onClick={() => setActiveNav("Library")}><Film size={17}/> Watch later</button>
           <div className="sidebar-bottom"><div className="sidebar-status"><span/> DEMO ENVIRONMENT</div><button className="logout-button" onClick={() => {setAuthenticated(false);setNotice("");}}><LogOut size={16}/> Sign out</button></div>
         </aside>
         {mobileMenuOpen && <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
@@ -61,6 +61,7 @@ export default function App() {
           </header>
           <div className="platform-content">
             <div className="welcome-row"><div><div className="section-eyebrow">THE OPEN PLATFORM</div><h1>{activeNav === "Home" ? "Your front row seat." : activeNav + "."}</h1><p>Discover independent voices, new perspectives, and ideas worth your time.</p></div><div className="date-stamp">CFS / 001</div></div>
+            {activeNav === "Library" && <section className="library-history"><div className="section-heading"><div><div className="section-eyebrow">YOUR LIBRARY</div><h2>History</h2></div><span className="date-stamp">RECENTLY WATCHED</span></div><div className="video-grid">{videos.map((video,i) => <article className="video-card" key={"history-"+video.title}><button className={"video-art "+video.art} onClick={() => setNotice("Video preview selected. Playback will be added later.")} aria-label={"Play "+video.title}><span className="art-tag">{video.tag}</span><span className="art-play"><Play size={19} fill="currentColor"/></span><span className="video-duration">{video.duration}</span></button><div className="video-details"><div className="creator-avatar">{["O","F","L","S"][i]}</div><div className="video-meta"><h3>{video.title}</h3><p>{video.creator}</p><span>{video.views} · {video.age}</span></div></div></article>)}</div></section>}
             <section className="featured-banner">
               <div className="featured-copy"><span className="featured-kicker"><i/> FEATURED THIS WEEK</span><h2>THE SIGNAL<br/><em>THROUGH THE NOISE.</em></h2><p>Conversations and perspectives from creators who aren't afraid to think independently.</p><button className="featured-play" onClick={() => setNotice("This is a preview. Video playback will be connected in a later build.")}><Play size={15} fill="currentColor"/> Explore featured videos</button></div>
               <div className="featured-visual"><div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/><div className="visual-core">CFS<span>.</span></div><div className="visual-caption">INDEPENDENT<br/>BY PRINCIPLE</div></div>
